@@ -12,6 +12,8 @@ tags:
     description: Addition operation
   - name: subtraction
     description: Subtraction operation
+  - name: multiplication
+    description: Multiplication operation
 paths:
   /operations/addition:
     post:
@@ -55,6 +57,28 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/SubtractionResponse'
+        '400':
+          description: The request is missing an operand or is not valid JSON
+  /operations/multiplication:
+    post:
+      tags:
+        - multiplication
+      operationId: multiply
+      summary: Multiply two numbers
+      description: Returns the exact product of the left and right operands.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/MultiplicationRequest'
+      responses:
+        '200':
+          description: The product of the two operands
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MultiplicationResponse'
         '400':
           description: The request is missing an operand or is not valid JSON
 components:
@@ -109,3 +133,28 @@ components:
           type: number
           description: Difference of the operands
           example: 7.25
+    MultiplicationRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - left
+        - right
+      properties:
+        left:
+          type: number
+          description: Left operand
+          example: -2.5
+        right:
+          type: number
+          description: Right operand
+          example: 4
+    MultiplicationResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - result
+      properties:
+        result:
+          type: number
+          description: Product of the operands
+          example: -10
