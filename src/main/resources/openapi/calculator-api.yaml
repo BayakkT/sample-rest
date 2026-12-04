@@ -14,6 +14,8 @@ tags:
     description: Subtraction operation
   - name: multiplication
     description: Multiplication operation
+  - name: division
+    description: Division operation
 paths:
   /operations/addition:
     post:
@@ -81,6 +83,28 @@ paths:
                 $ref: '#/components/schemas/MultiplicationResponse'
         '400':
           description: The request is missing an operand or is not valid JSON
+  /operations/division:
+    post:
+      tags:
+        - division
+      operationId: divide
+      summary: Divide two numbers
+      description: Divides left by right using DECIMAL128 (34 significant digits, half-even rounding).
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DivisionRequest'
+      responses:
+        '200':
+          description: The quotient of the two operands
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DivisionResponse'
+        '400':
+          description: The divisor is zero, an operand is missing, or the request is invalid JSON
 components:
   schemas:
     AdditionRequest:
@@ -158,3 +182,28 @@ components:
           type: number
           description: Product of the operands
           example: -10
+    DivisionRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - left
+        - right
+      properties:
+        left:
+          type: number
+          description: Left operand
+          example: 7.5
+        right:
+          type: number
+          description: Right operand
+          example: 2
+    DivisionResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - result
+      properties:
+        result:
+          type: number
+          description: Quotient of the operands
+          example: 3.75
