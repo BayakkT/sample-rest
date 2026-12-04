@@ -1,0 +1,62 @@
+openapi: 3.0.3
+info:
+  title: Calculator API
+  description: >
+    Contract-first calculator. Each arithmetic operation is its own resource
+    and is implemented by a dedicated service. Addition is the first operation.
+  version: 1.0.0
+servers:
+  - url: http://localhost:8080
+tags:
+  - name: addition
+    description: Addition operation
+paths:
+  /operations/addition:
+    post:
+      tags:
+        - addition
+      operationId: add
+      summary: Add two numbers
+      description: Returns the exact sum of the left and right operands.
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AdditionRequest'
+      responses:
+        '200':
+          description: The sum of the two operands
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AdditionResponse'
+        '400':
+          description: The request is missing an operand or is not valid JSON
+components:
+  schemas:
+    AdditionRequest:
+      type: object
+      additionalProperties: false
+      required:
+        - left
+        - right
+      properties:
+        left:
+          type: number
+          description: Left operand
+          example: 2
+        right:
+          type: number
+          description: Right operand
+          example: 3
+    AdditionResponse:
+      type: object
+      additionalProperties: false
+      required:
+        - result
+      properties:
+        result:
+          type: number
+          description: Sum of the operands
+          example: 5
